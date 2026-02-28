@@ -1,0 +1,267 @@
+import java.util.Scanner;
+
+public class Main {
+
+    static Scanner sc = new Scanner(System.in);
+
+    // cores do sistema
+    static final String RESET = "\u001B[0m";
+    static final String RED = "\u001B[31m";
+    static final String GREEN = "\u001B[32m";
+    static final String YELLOW = "\u001B[33m";
+
+    public static void main(String[] args) {
+        int opcao;
+
+        iniciarSistema();
+
+        do {
+            mostrarMenu();
+            System.out.print(YELLOW + "\nEscolha uma opção: " + RESET);
+
+            while (!sc.hasNextInt()) {
+                System.out.print(RED + "Entrada inválida. Digite um número: " + RESET);
+                sc.next();
+            }
+
+            opcao = sc.nextInt();
+            sc.nextLine();
+
+            limparTela();
+            executar(opcao);
+
+            if (opcao != 0) pausar();
+
+        } while (opcao != 0);
+
+        encerrar();
+    }
+
+    static void limparTela() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+
+    static void pausar() {
+        System.out.println(YELLOW + "\nPressione ENTER para continuar..." + RESET);
+        sc.nextLine();
+    }
+
+    static void encerrar() {
+        System.out.println(GREEN + "\nSistema encerrado com sucesso." + RESET);
+    }
+
+    static void iniciarSistema() {
+        limparTela();
+        System.out.println(GREEN + "====================================" + RESET);
+        System.out.println("    Iniciando Sistema Hifa  ");
+        System.out.println(GREEN + "====================================\n" + RESET);
+    }
+
+    static void mostrarMenu() {
+        System.out.println(GREEN + "+----------------+" + RESET);
+        System.out.println(GREEN + "|                |" + RESET);
+        System.out.println(GREEN + "|      HIFA      |" + RESET);
+        System.out.println(GREEN + "|                |" + RESET);
+        System.out.println(GREEN + "+----------------+" + RESET);
+
+        System.out.println();
+        System.out.println(GREEN + "1."  + RESET + " Calcular IMC");
+        System.out.println(GREEN + "2."  + RESET + " Dose por peso (mg/kg)");
+        System.out.println(GREEN + "3."  + RESET + " Celsius → Fahrenheit");
+        System.out.println(GREEN + "4."  + RESET + " Fahrenheit → Celsius");
+        System.out.println(GREEN + "5."  + RESET + " Idade do paciente");
+        System.out.println(GREEN + "6."  + RESET + " Batimentos cardíacos/hora");
+        System.out.println(GREEN + "7."  + RESET + " Área de queimadura (%)");
+        System.out.println(GREEN + "8."  + RESET + " Análise de glicemia");
+        System.out.println(GREEN + "9."  + RESET + " Frequência respiratória");
+        System.out.println(GREEN + "10." + RESET + " Peso ideal (IMC=22)");
+        System.out.println(GREEN + "11." + RESET + " Converter g → mg");
+        System.out.println(GREEN + "12." + RESET + " Converter ml → litros");
+        System.out.println(GREEN + "13." + RESET + " Concentração (mg/ml)");
+        System.out.println(GREEN + "14." + RESET + " Prescrição automática");
+        System.out.println(GREEN + "15." + RESET + " Extrair sobrenome");
+        System.out.println(GREEN + "16." + RESET + " Prontuário maiúsculo");
+        System.out.println(GREEN + "17." + RESET + " Diferença de peso");
+        System.out.println(GREEN + "18." + RESET + " Altura cm → m");
+        System.out.println(RED   + "0. Sair" + RESET);
+        System.out.println(GREEN + "===========================================" + RESET);
+    }
+
+    static void executar(int opcao) {
+        switch (opcao) {
+            case 1  -> calcularIMC();
+            case 2  -> dosePeso();
+            case 3  -> cToF();
+            case 4  -> fToC();
+            case 5  -> idade();
+            case 6  -> batimentosHora();
+            case 7  -> queimadura();
+            case 8  -> glicemia();
+            case 9  -> respiracao();
+            case 10 -> pesoIdeal();
+            case 11 -> gramas();
+            case 12 -> litros();
+            case 13 -> concentracao();
+            case 14 -> prescricao();
+            case 15 -> sobrenome();
+            case 16 -> prontuario();
+            case 17 -> diferencaPeso();
+            case 18 -> altura();
+            case 0  -> {}
+            default -> System.out.println(RED + "Opção inválida!" + RESET);
+        }
+    }
+
+    static void calcularIMC() {
+        System.out.println(GREEN + "=== CÁLCULO DE IMC DO PACIENTE ===" + RESET);
+        System.out.print("Informe o peso (kg): ");
+        double p = sc.nextDouble();
+        System.out.print("Informe a altura (m): ");
+        double a = sc.nextDouble();
+        double imc = p / (a * a);
+        System.out.printf(GREEN + "\nResultado IMC: %.2f\n" + RESET, imc);
+    }
+
+    static void dosePeso() {
+        System.out.println(GREEN + "=== DOSE POR PESO - MG/KG ===" + RESET);
+        System.out.print("Informe a dose (mg/kg): ");
+        double d = sc.nextDouble();
+        System.out.print("Informe o peso do paciente (kg): ");
+        double p = sc.nextDouble();
+        System.out.println(GREEN + "\nDose total a administrar: " + (d * p) + " mg" + RESET);
+    }
+
+    static void cToF() {
+        System.out.println(GREEN + "=== CONVERTER TEMPERATURA °C → °F ===" + RESET);
+        System.out.print("Temperatura em °C: ");
+        double c = sc.nextDouble();
+        double f = (c * 9 / 5) + 32;
+        System.out.println(GREEN + "\nResultado: " + f + " °F" + RESET);
+    }
+
+    static void fToC() {
+        System.out.println(GREEN + "=== CONVERTER TEMPERATURA °F → °C ===" + RESET);
+        System.out.print("Temperatura em °F: ");
+        double f = sc.nextDouble();
+        double c = (f - 32) * 5 / 9;
+        System.out.println(GREEN + "\nResultado: " + c + " °C" + RESET);
+    }
+
+    static void idade() {
+        System.out.println(GREEN + "=== CÁLCULO DE IDADE DO PACIENTE ===" + RESET);
+        System.out.print("Ano de nascimento: ");
+        int ano = sc.nextInt();
+        int idade = java.time.Year.now().getValue() - ano;
+        System.out.println(GREEN + "\nIdade atual: " + idade + " anos" + RESET);
+    }
+
+    static void batimentosHora() {
+        System.out.println(GREEN + "=== CÁLCULO DE BATIMENTOS POR HORA ===" + RESET);
+        System.out.print("Batimentos por minuto (BPM): ");
+        int bpm = sc.nextInt();
+        int porHora = bpm * 60;
+        System.out.println(GREEN + "\nBatimentos por hora: " + porHora + RESET);
+    }
+
+    static void queimadura() {
+        System.out.println(GREEN + "=== AVALIAÇÃO DE SUPERFÍCIE QUEIMADA ===" + RESET);
+        System.out.print("Área queimada do corpo (%): ");
+        double area = sc.nextDouble();
+        System.out.println(GREEN + "\nSuperfície corporal atingida: " + area + "%" + RESET);
+    }
+
+    static void glicemia() {
+        System.out.println(GREEN + "=== AVALIAÇÃO DE GLICEMIA ===" + RESET);
+        System.out.print("Valor da glicemia (mg/dL): ");
+        double g = sc.nextDouble();
+
+        System.out.print("\nClassificação: ");
+        if (g < 70)
+            System.out.println(RED + "Hipoglicemia!" + RESET);
+        else if (g <= 99)
+            System.out.println(GREEN + "Normal." + RESET);
+        else if (g <= 125)
+            System.out.println(YELLOW + "Pré-diabetes (atenção)." + RESET);
+        else
+            System.out.println(RED + "Diabetes!" + RESET);
+    }
+
+    static void respiracao() {
+        System.out.println(GREEN + "=== FREQUÊNCIA RESPIRATÓRIA ===" + RESET);
+        System.out.print("Respirações por minuto: ");
+        double r = sc.nextDouble();
+        System.out.println(GREEN + "\nRespirações por hora: " + (r * 60) + RESET);
+    }
+
+    static void pesoIdeal() {
+        System.out.println(GREEN + "=== PESO IDEAL - IMC 22 ===" + RESET);
+        System.out.print("Altura do paciente (m): ");
+        double a = sc.nextDouble();
+        double pesoIdeal = 22 * a * a;
+        System.out.println(GREEN + "\nPeso ideal estimado: " + pesoIdeal + " kg" + RESET);
+    }
+
+    static void gramas() {
+        System.out.println(GREEN + "=== CONVERTER GRAMAS PARA MILIGRAMAS ===" + RESET);
+        System.out.print("Valor em gramas: ");
+        double g = sc.nextDouble();
+        System.out.println(GREEN + "\nResultado: " + (g * 1000) + " mg" + RESET);
+    }
+
+    static void litros() {
+        System.out.println(GREEN + "=== CONVERTER ML PARA LITROS ===" + RESET);
+        System.out.print("Valor em mililitros: ");
+        double ml = sc.nextDouble();
+        System.out.println(GREEN + "\nResultado: " + (ml / 1000.0) + " L" + RESET);
+    }
+
+    static void concentracao() {
+        System.out.println(GREEN + "=== CONCENTRAÇÃO DE MEDICAMENTO (mg/ml) ===" + RESET);
+        System.out.print("Quantidade do soluto (mg): ");
+        double mg = sc.nextDouble();
+        System.out.print("Volume total da solução (ml): ");
+        double v = sc.nextDouble();
+        System.out.println(GREEN + "\nConcentração: " + (mg / v) + " mg/ml" + RESET);
+    }
+
+    static void prescricao() {
+        System.out.println(GREEN + "=== GERAR PRESCRIÇÃO PADRÃO ===" + RESET);
+        System.out.print("Nome completo do paciente: ");
+        String nome = sc.nextLine();
+        System.out.println("\nPaciente: " + nome);
+        System.out.println("Tomar 1 comprimido VO a cada 8 horas.\n");
+    }
+
+    static void sobrenome() {
+        System.out.println(GREEN + "=== IDENTIFICAR SOBRENOME DO PACIENTE ===" + RESET);
+        System.out.print("Nome completo: ");
+        String nome = sc.nextLine();
+        String[] partes = nome.trim().split("\\s+");
+        System.out.println(GREEN + "\nSobrenome: " + partes[partes.length - 1] + RESET);
+    }
+
+    static void prontuario() {
+        System.out.println(GREEN + "=== FORMATAR TEXTO DO PRONTUÁRIO ===" + RESET);
+        System.out.print("Digite a anotação: ");
+        String txt = sc.nextLine();
+        System.out.println(GREEN + "\nPRONTUÁRIO FORMATADO:" + RESET);
+        System.out.println(txt.toUpperCase());
+    }
+
+    static void diferencaPeso() {
+        System.out.println(GREEN + "=== DIFERENÇA DE PESO ENTRE CONSULTAS ===" + RESET);
+        System.out.print("Peso anterior (kg): ");
+        double pa = sc.nextDouble();
+        System.out.print("Peso atual (kg): ");
+        double pn = sc.nextDouble();
+        System.out.println(GREEN + "\nDiferença: " + (pn - pa) + " kg" + RESET);
+    }
+
+    static void altura() {
+        System.out.println(GREEN + "=== ALTURA EM METROS ===" + RESET);
+        System.out.print("Altura (cm): ");
+        double cm = sc.nextDouble();
+        System.out.println(GREEN + "\nAltura: " + (cm / 100.0) + " m" + RESET);
+    }
+}
